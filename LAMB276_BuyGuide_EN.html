@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>$LAMB Buy Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#090910;
+  --surface:#111119;
+  --surface2:#18182a;
+  --surface3:#1f1f35;
+  --border:#2a2a42;
+  --border-light:#3a3a55;
+  --text:#e4e4f0;
+  --text-dim:#7c7c9a;
+  --accent:#00e68a;
+  --accent2:#00ccff;
+  --accent3:#ff6b9d;
+  --warning:#ffaa00;
+  --fjord-bg:#0d1117;
+  --fjord-surface:#161b22;
+  --fjord-surface2:#1c2333;
+  --fjord-border:#30363d;
+  --fjord-accent:#58a6ff;
+  --fjord-green:#3fb950;
+  --fjord-purple:#8b5cf6;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Outfit','DM Sans',sans-serif;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+.bg-grid{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(0,230,138,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,230,138,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+  animation:gridMove 25s linear infinite;
+}
+@keyframes gridMove{to{background-position:60px 60px}}
+.bg-orb{position:fixed;border-radius:50%;filter:blur(120px);z-index:0;pointer-events:none}
+.bg-orb.o1{width:500px;height:500px;background:rgba(0,230,138,.05);top:-100px;right:-100px;animation:f1 12s ease-in-out infinite}
+.bg-orb.o2{width:400px;height:400px;background:rgba(0,204,255,.04);bottom:100px;left:-100px;animation:f2 15s ease-in-out infinite}
+.bg-orb.o3{width:300px;height:300px;background:rgba(139,92,246,.04);top:40%;left:40%;animation:f1 20s ease-in-out infinite reverse}
+@keyframes f1{0%,100%{transform:translateY(0)}50%{transform:translateY(-40px)}}
+@keyframes f2{0%,100%{transform:translateX(0)}50%{transform:translateX(30px)}}
+
+.wrapper{position:relative;z-index:1;max-width:800px;margin:0 auto;padding:24px 20px 80px}
+
+/* Hero */
+.hero{text-align:center;padding:56px 20px 44px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,230,138,.07);border:1px solid rgba(0,230,138,.18);
+  padding:7px 18px;border-radius:100px;
+  font-size:13px;font-weight:500;color:var(--accent);
+  margin-bottom:24px;animation:fadeUp .6s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-size:clamp(34px,5.5vw,54px);font-weight:800;letter-spacing:-1.5px;line-height:1.15;
+  animation:fadeUp .6s ease .1s both;
+}
+.hero h1 .lamb{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:17px;color:var(--text-dim);margin-top:14px;animation:fadeUp .6s ease .2s both;font-weight:400}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Info bar */
+.info-bar{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));
+  gap:10px;margin:0 0 44px;animation:fadeUp .6s ease .3s both;
+}
+.info-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:18px;text-align:center;transition:border-color .3s,box-shadow .3s;
+}
+.info-card:hover{border-color:rgba(0,230,138,.25);box-shadow:0 0 24px rgba(0,230,138,.08)}
+.info-card .icon{font-size:22px;margin-bottom:6px}
+.info-card .label{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;font-weight:600}
+.info-card .value{font-size:13.5px;font-weight:700}
+
+/* Timeline */
+.timeline{display:flex;gap:0;margin:0 0 44px;overflow-x:auto;padding-bottom:6px;animation:fadeUp .6s ease .35s both}
+.timeline::-webkit-scrollbar{height:3px}
+.timeline::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+.tl-item{flex:1;min-width:130px;position:relative;text-align:center;padding:0 10px}
+.tl-item::before{
+  content:'';display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 10px;
+  background:var(--surface2);border:2px solid var(--accent);position:relative;z-index:1;
+}
+.tl-item.active::before{background:var(--accent);box-shadow:0 0 10px rgba(0,230,138,.5)}
+.tl-item:not(:last-child)::after{
+  content:'';position:absolute;top:5px;left:calc(50% + 10px);width:calc(100% - 20px);height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--border));
+}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);font-weight:600}
+.tl-label{font-size:12px;color:var(--text-dim);margin-top:3px}
+
+/* Step cards */
+.step{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:34px 30px;margin-bottom:18px;position:relative;overflow:hidden;
+  transition:border-color .3s,box-shadow .3s,transform .3s;
+}
+.step:hover{border-color:rgba(0,230,138,.2);box-shadow:0 0 28px rgba(0,230,138,.06);transform:translateY(-1px)}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s}
+.step:hover::before{opacity:1}
+
+.step-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:var(--bg);font-weight:700;font-size:17px;margin-bottom:14px;
+  font-family:'JetBrains Mono',monospace;
+}
+.step h2{font-size:22px;font-weight:700;margin-bottom:5px;letter-spacing:-.4px}
+.step .step-desc{font-size:14px;color:var(--text-dim);margin-bottom:18px}
+
+.platform-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.ptag{font-size:11.5px;padding:4px 11px;border-radius:7px;background:var(--surface2);border:1px solid var(--border);color:var(--text-dim);font-weight:500}
+.ptag.rec{border-color:rgba(0,230,138,.25);color:var(--accent);background:rgba(0,230,138,.05)}
+
+.sub-steps{display:flex;flex-direction:column;gap:12px}
+.sub-step{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--surface2);border-radius:13px;padding:16px 18px;
+  border:1px solid transparent;transition:border-color .2s;
+}
+.sub-step:hover{border-color:var(--border)}
+.sub-step .ss-icon{flex-shrink:0;width:30px;height:30px;border-radius:8px;background:rgba(0,230,138,.08);display:flex;align-items:center;justify-content:center;font-size:15px}
+.sub-step .ss-content{flex:1}
+.sub-step .ss-title{font-weight:600;font-size:14px;margin-bottom:3px}
+.sub-step .ss-text{font-size:13px;color:var(--text-dim);line-height:1.65}
+
+.warn-box{
+  background:rgba(255,170,0,.05);border:1px solid rgba(255,170,0,.18);
+  border-radius:13px;padding:14px 18px;margin-top:14px;display:flex;gap:11px;align-items:flex-start;
+}
+.warn-box .wi{font-size:18px;flex-shrink:0;line-height:1.4}
+.warn-box p{font-size:13px;color:#ccaa55;line-height:1.6}
+
+code{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  background:var(--surface2);border:1px solid var(--border);padding:2px 7px;border-radius:5px;
+  color:var(--accent);word-break:break-all;
+}
+
+/* ===========================
+   FJORD UI MOCKUP
+   =========================== */
+.mockup-wrapper{margin:20px 0 8px;position:relative}
+.mockup-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:600;color:var(--accent2);
+  margin-bottom:10px;padding:4px 12px;border-radius:6px;
+  background:rgba(0,204,255,.06);border:1px solid rgba(0,204,255,.15);
+}
+
+.fjord-mock{
+  background:var(--fjord-bg);border:1px solid var(--fjord-border);
+  border-radius:16px;overflow:hidden;
+  font-family:'DM Sans','Outfit',sans-serif;position:relative;
+}
+
+.browser-bar{
+  background:#0d1117;border-bottom:1px solid var(--fjord-border);
+  padding:10px 14px;display:flex;align-items:center;gap:10px;
+}
+.browser-dots{display:flex;gap:5px}
+.browser-dots span{width:10px;height:10px;border-radius:50%}
+.browser-dots span:nth-child(1){background:#ff5f57}
+.browser-dots span:nth-child(2){background:#febc2e}
+.browser-dots span:nth-child(3){background:#28c840}
+.browser-url{
+  flex:1;background:#161b22;border:1px solid #30363d;border-radius:6px;
+  padding:5px 10px;font-size:10.5px;color:#8b949e;
+  font-family:'JetBrains Mono',monospace;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.fjord-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 20px;border-bottom:1px solid var(--fjord-border);
+}
+.fjord-logo{font-size:15px;font-weight:700;color:#e6edf3;display:flex;align-items:center;gap:6px}
+.fjord-logo svg{width:20px;height:20px}
+.fjord-nav-links{display:flex;gap:14px}
+.fjord-nav-links a{font-size:11.5px;color:#8b949e;text-decoration:none}
+.fjord-connect-btn{
+  background:var(--fjord-purple);color:#fff;border:none;border-radius:8px;
+  padding:7px 16px;font-size:11.5px;font-weight:600;cursor:default;
+}
+
+.fjord-body{padding:20px;display:flex;gap:16px;flex-wrap:wrap}
+.fjord-left{flex:1;min-width:200px}
+.fjord-right{width:260px;flex-shrink:0}
+
+.fjord-sale-header{margin-bottom:16px}
+.fjord-sale-title{font-size:18px;font-weight:700;color:#e6edf3;display:flex;align-items:center;gap:8px}
+.fjord-sale-title .chain-badge{
+  font-size:10px;padding:2px 8px;border-radius:4px;
+  background:rgba(66,133,244,.15);color:#4285f4;font-weight:600;
+}
+.fjord-sale-sub{font-size:11.5px;color:#8b949e;margin-top:4px}
+
+.fjord-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.fjord-stat{background:var(--fjord-surface2);border:1px solid var(--fjord-border);border-radius:10px;padding:12px}
+.fjord-stat .fs-label{font-size:10px;color:#8b949e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.fjord-stat .fs-value{font-size:14px;font-weight:700;color:#e6edf3}
+.fjord-stat .fs-value.green{color:var(--fjord-green)}
+
+.fjord-progress{margin-bottom:16px}
+.fjord-progress .fp-label{display:flex;justify-content:space-between;font-size:10.5px;color:#8b949e;margin-bottom:5px}
+.fjord-progress .fp-bar{height:8px;background:#21262d;border-radius:4px;overflow:hidden}
+.fjord-progress .fp-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--fjord-purple),var(--fjord-accent));width:0%;transition:width 1.5s ease}
+
+.fjord-buy-panel{
+  background:var(--fjord-surface);border:1px solid var(--fjord-border);
+  border-radius:14px;padding:18px;
+}
+.fjord-buy-panel h3{font-size:13px;font-weight:600;color:#e6edf3;margin-bottom:14px}
+
+.fjord-input-group{margin-bottom:12px}
+.fjord-input-label{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10.5px;color:#8b949e;margin-bottom:5px;
+}
+.fjord-input-label .balance{color:var(--fjord-accent)}
+.fjord-input{
+  background:#0d1117;border:1px solid var(--fjord-border);border-radius:10px;
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;
+}
+.fjord-input .fi-value{font-size:16px;font-weight:600;color:#e6edf3;font-family:'JetBrains Mono',monospace}
+.fjord-input .fi-token{
+  display:flex;align-items:center;gap:5px;
+  font-size:12px;font-weight:600;color:#8b949e;
+  background:#161b22;border:1px solid #30363d;border-radius:6px;padding:4px 8px;
+}
+.fjord-input .fi-token .token-dot{width:14px;height:14px;border-radius:50%}
+.fjord-input .fi-token .token-dot.usdc{background:linear-gradient(135deg,#2775ca,#3b9bff)}
+.fjord-input .fi-token .token-dot.lamb{background:linear-gradient(135deg,var(--accent),#00aa66)}
+
+.fjord-arrow{text-align:center;padding:4px 0;color:#484f58;font-size:16px}
+
+.fjord-swap-btn{
+  width:100%;padding:13px;border:none;border-radius:10px;
+  font-size:14px;font-weight:700;cursor:default;margin-top:4px;
+}
+.fjord-swap-btn.active{background:linear-gradient(135deg,var(--fjord-purple),#6d3fc0);color:#fff}
+.fjord-swap-btn.claim{background:linear-gradient(135deg,var(--fjord-green),#2ea043);color:#fff}
+
+/* Annotations */
+.annotation-row{
+  display:flex;align-items:center;gap:8px;
+  margin-top:10px;padding:8px 12px;
+  background:rgba(255,107,157,.06);border:1px solid rgba(255,107,157,.12);
+  border-radius:10px;
+}
+.annotation-row .an-num{
+  width:20px;height:20px;border-radius:50%;flex-shrink:0;
+  background:var(--accent3);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;
+}
+.annotation-row .an-text{font-size:12.5px;color:#e8b0c0}
+
+/* Glossary */
+.glossary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:14px}
+.gl-item{background:var(--surface2);border-radius:10px;padding:12px 14px;border:1px solid var(--border)}
+.gl-item .gl-term{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent2);font-weight:600;margin-bottom:3px}
+.gl-item .gl-def{font-size:12px;color:var(--text-dim)}
+
+/* Checklist */
+.checklist{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:30px;margin-bottom:18px;
+}
+.checklist h3{font-size:18px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.cl-grid{display:flex;flex-direction:column;gap:9px}
+.cl-item{
+  display:flex;align-items:center;gap:13px;
+  background:var(--surface2);border-radius:11px;padding:13px 16px;
+  cursor:pointer;user-select:none;border:1px solid transparent;transition:all .2s;
+}
+.cl-item:hover{border-color:var(--border)}
+.cl-item.checked{border-color:rgba(0,230,138,.18)}
+.cl-item .checkbox{
+  width:22px;height:22px;border-radius:7px;border:2px solid var(--border);
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-size:12px;color:transparent;
+}
+.cl-item.checked .checkbox{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.cl-item .cl-text{font-size:14px}
+
+/* Safety */
+.safety{
+  background:linear-gradient(135deg,rgba(255,107,157,.03),rgba(255,107,157,.008));
+  border:1px solid rgba(255,107,157,.12);border-radius:20px;padding:30px;margin-bottom:18px;
+}
+.safety h3{font-size:18px;font-weight:700;margin-bottom:18px;color:var(--accent3)}
+.safety-list{display:flex;flex-direction:column;gap:9px}
+.safety-item{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.6}
+.safety-item .si-icon{flex-shrink:0;font-size:16px;line-height:1.5}
+.safety-item.do .si-icon{color:var(--accent)}
+.safety-item.dont .si-icon{color:var(--accent3)}
+
+/* CTA */
+.cta-section{text-align:center;padding:44px 20px}
+.cta-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:16px 36px;border-radius:14px;
+  background:linear-gradient(135deg,var(--accent),#00bb77);
+  color:var(--bg);font-size:16px;font-weight:700;text-decoration:none;
+  transition:all .3s;box-shadow:0 4px 28px rgba(0,230,138,.25);
+  font-family:'Outfit',sans-serif;
+}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 36px rgba(0,230,138,.35)}
+.cta-sub{margin-top:12px;font-size:13px;color:var(--text-dim)}
+
+@media(max-width:680px){
+  .wrapper{padding:16px 14px 60px}
+  .step{padding:26px 20px}
+  .fjord-body{flex-direction:column}
+  .fjord-right{width:100%}
+  .fjord-nav-links{display:none}
+  .info-bar{grid-template-columns:1fr 1fr}
+  .checklist,.safety{padding:22px 18px}
+}
+
+.reveal{opacity:0;transform:translateY(28px);transition:all .55s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orb o1"></div>
+<div class="bg-orb o2"></div>
+<div class="bg-orb o3"></div>
+
+<div class="wrapper">
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-badge"><span class="dot"></span> LIVE — Mar 25, 1:00 PM UTC</div>
+  <h1>🐑 How to Buy <span class="lamb">$LAMB</span><br>Complete Beginner Guide</h1>
+  <p class="hero-sub">From wallet setup to claiming tokens — done in 4 simple steps.</p>
+</div>
+
+<!-- Info Cards -->
+<div class="info-bar">
+  <div class="info-card"><div class="icon">📅</div><div class="label">Sale Period</div><div class="value">Mar 25 – 27 (2 days)</div></div>
+  <div class="info-card"><div class="icon">⛓️</div><div class="label">Network</div><div class="value">Base</div></div>
+  <div class="info-card"><div class="icon">💰</div><div class="label">Payment</div><div class="value">USDC (Base)</div></div>
+  <div class="info-card"><div class="icon">🔓</div><div class="label">KYC / Signup</div><div class="value">Not Required</div></div>
+</div>
+
+<!-- Timeline -->
+<div class="timeline">
+  <div class="tl-item active"><div class="tl-date">Mar 25</div><div class="tl-label">Sale Opens</div></div>
+  <div class="tl-item"><div class="tl-date">Mar 27</div><div class="tl-label">Sale Closes</div></div>
+  <div class="tl-item"><div class="tl-date">Mar 27+</div><div class="tl-label">Token Claim</div></div>
+  <div class="tl-item"><div class="tl-date">Mar 30</div><div class="tl-label">TGE + MEXC Listing</div></div>
+</div>
+
+<!-- ============ STEP 1 ============ -->
+<div class="step reveal">
+  <div class="step-number">1</div>
+  <h2>Set Up a MetaMask Wallet</h2>
+  <p class="step-desc">The most widely used EVM wallet. Takes about 5 minutes.</p>
+  <div class="platform-tags">
+    <span class="ptag rec">💻 Desktop — Recommended</span>
+    <span class="ptag">📱 Mobile</span>
+  </div>
+  <div class="sub-steps">
+    <div class="sub-step">
+      <div class="ss-icon">🌐</div>
+      <div class="ss-content">
+        <div class="ss-title">On Desktop</div>
+        <div class="ss-text">Go to metamask.io → Download → Install Chrome/Firefox extension → Click <strong>"Create a New Wallet"</strong></div>
+      </div>
+    </div>
+    <div class="sub-step">
+      <div class="ss-icon">📱</div>
+      <div class="ss-content">
+        <div class="ss-title">On Mobile</div>
+        <div class="ss-text">App Store / Google Play → Search "MetaMask" (fox icon 🦊) → Install → Tap <strong>"Create a New Wallet"</strong></div>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="wi">🔑</div>
+    <p>You'll receive a <strong>12-word Secret Recovery Phrase</strong>. Write it down on paper and store it safely. <strong>If you lose these words, your wallet is gone forever.</strong></p>
+  </div>
+</div>
+
+<!-- ============ STEP 2 ============ -->
+<div class="step reveal">
+  <div class="step-number">2</div>
+  <h2>Get USDC on Base Network</h2>
+  <p class="step-desc">$LAMB is purchased with USDC on the Base network.</p>
+  <div class="sub-steps">
+    <div class="sub-step">
+      <div class="ss-icon" style="background:rgba(0,230,138,.12)">⭐</div>
+      <div class="ss-content">
+        <div class="ss-title">A. Withdraw from an Exchange <span style="color:var(--accent);font-size:12px">— Easiest Method!</span></div>
+        <div class="ss-text">
+          Have USDC on Binance / Bybit / MEXC / Coinbase<br>
+          → Copy your MetaMask wallet address (0x...)<br>
+          → Exchange → "Withdraw" → Select USDC → Paste address<br>
+          <strong style="color:var(--warning)">⚠️ Select "Base" as the network! (NOT ERC-20 / Ethereum!)</strong>
+        </div>
+      </div>
+    </div>
+    <div class="sub-step">
+      <div class="ss-icon">🌉</div>
+      <div class="ss-content">
+        <div class="ss-title">B. Use a Bridge</div>
+        <div class="ss-text">Already have USDC on another chain? Use bridge.base.org or Orbiter Finance to bridge it to Base.</div>
+      </div>
+    </div>
+    <div class="sub-step">
+      <div class="ss-icon">🔵</div>
+      <div class="ss-content">
+        <div class="ss-title">C. Coinbase Users</div>
+        <div class="ss-text">Coinbase App → Withdraw USDC → Select Base network → Send to your MetaMask address</div>
+      </div>
+    </div>
+  </div>
+  <div class="warn-box">
+    <div class="wi">⛽</div>
+    <p>You'll also need a <strong>small amount of ETH on Base</strong> for gas fees. Withdraw ETH to Base from your exchange. <strong>$1–2 is more than enough.</strong></p>
+  </div>
+</div>
+
+<!-- ============ STEP 3 — WITH FJORD MOCKUP ============ -->
+<div class="step reveal">
+  <div class="step-number">3</div>
+  <h2>Buy $LAMB on Fjord</h2>
+  <p class="step-desc">Connect wallet, enter amount, hit Swap — that's it!</p>
+
+  <div class="mockup-wrapper">
+    <div class="mockup-label">🖥️ UI Preview — Sale Page</div>
+    <div class="fjord-mock">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">🔒 app.fjordfoundry.com/token-sales/0xCb3984a...</div>
+      </div>
+      <div class="fjord-nav">
+        <div class="fjord-logo">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#8b5cf6" stroke-width="2"/><path d="M7 10l2.5 3L15 7" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fjord Foundry
+        </div>
+        <div class="fjord-nav-links"><a>Token Sales</a><a>Staking</a><a>Help</a></div>
+        <button class="fjord-connect-btn">Connect Wallet ←❶</button>
+      </div>
+      <div class="fjord-body">
+        <div class="fjord-left">
+          <div class="fjord-sale-header">
+            <div class="fjord-sale-title">🐑 LAMB276 Token Sale <span class="chain-badge">Base</span></div>
+            <div class="fjord-sale-sub">LBP Sale · Ends Mar 27, 1:00 PM UTC</div>
+          </div>
+          <div class="fjord-stats">
+            <div class="fjord-stat"><div class="fs-label">Price</div><div class="fs-value">$0.0035</div></div>
+            <div class="fjord-stat"><div class="fs-label">Time Left</div><div class="fs-value green" id="mockTimer">47:59:32</div></div>
+            <div class="fjord-stat"><div class="fs-label">Max Raise</div><div class="fs-value">$500,000</div></div>
+            <div class="fjord-stat"><div class="fs-label">Participants</div><div class="fs-value" id="mockParticipants">0</div></div>
+          </div>
+          <div class="fjord-progress">
+            <div class="fp-label"><span>Sale Progress</span><span id="mockProgress">0%</span></div>
+            <div class="fp-bar"><div class="fp-fill" id="mockFill"></div></div>
+          </div>
+        </div>
+        <div class="fjord-right">
+          <div class="fjord-buy-panel">
+            <h3>Buy LAMB276</h3>
+            <div class="fjord-input-group">
+              <div class="fjord-input-label"><span>Collateral ←❷</span><span class="balance">Balance: 1,000.00</span></div>
+              <div class="fjord-input">
+                <span class="fi-value">500.00</span>
+                <span class="fi-token"><span class="token-dot usdc"></span>USDC</span>
+              </div>
+            </div>
+            <div class="fjord-arrow">↓</div>
+            <div class="fjord-input-group">
+              <div class="fjord-input-label"><span>Project Tokens ←❸</span><span></span></div>
+              <div class="fjord-input">
+                <span class="fi-value">142,857.14</span>
+                <span class="fi-token"><span class="token-dot lamb"></span>LAMB</span>
+              </div>
+            </div>
+            <button class="fjord-swap-btn active">Swap ←❹</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px">
+      <div class="annotation-row">
+        <div class="an-num">1</div>
+        <div class="an-text"><strong>Connect Wallet</strong> — Click here to connect MetaMask. Approve the Base network switch if prompted.</div>
+      </div>
+      <div class="annotation-row">
+        <div class="an-num">2</div>
+        <div class="an-text"><strong>Collateral</strong> — Enter the amount of USDC you want to spend.</div>
+      </div>
+      <div class="annotation-row">
+        <div class="an-num">3</div>
+        <div class="an-text"><strong>Project Tokens</strong> — The amount of $LAMB you'll receive is shown automatically.</div>
+      </div>
+      <div class="annotation-row">
+        <div class="an-num">4</div>
+        <div class="an-text"><strong>Swap</strong> — Execute the purchase! Confirm the transaction in MetaMask and you're done.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="glossary" style="margin-top:20px">
+    <div class="gl-item"><div class="gl-term">Collateral</div><div class="gl-def">The USDC you pay</div></div>
+    <div class="gl-item"><div class="gl-term">Project Tokens</div><div class="gl-def">The $LAMB you receive</div></div>
+    <div class="gl-item"><div class="gl-term">Swap</div><div class="gl-def">Execute purchase button</div></div>
+  </div>
+</div>
+
+<!-- ============ STEP 4 — WITH CLAIM MOCKUP ============ -->
+<div class="step reveal">
+  <div class="step-number">4</div>
+  <h2>Claim Your Tokens</h2>
+  <p class="step-desc">After the sale ends (Mar 27+), claim your $LAMB from the same page.</p>
+
+  <div class="mockup-wrapper">
+    <div class="mockup-label">🖥️ UI Preview — Claim Screen</div>
+    <div class="fjord-mock">
+      <div class="browser-bar">
+        <div class="browser-dots"><span></span><span></span><span></span></div>
+        <div class="browser-url">🔒 app.fjordfoundry.com/token-sales/0xCb3984a...</div>
+      </div>
+      <div class="fjord-nav">
+        <div class="fjord-logo">
+          <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="9" stroke="#8b5cf6" stroke-width="2"/><path d="M7 10l2.5 3L15 7" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Fjord Foundry
+        </div>
+        <div class="fjord-nav-links"><a>Token Sales</a><a>Staking</a><a>Help</a></div>
+        <button class="fjord-connect-btn" style="background:#2ea043;font-size:10.5px">0x7a3F...c91E</button>
+      </div>
+      <div style="padding:24px;text-align:center">
+        <div style="margin-bottom:8px;font-size:12px;color:#8b949e">LAMB276 Token Sale</div>
+        <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(62,185,80,.1);border:1px solid rgba(62,185,80,.2);padding:5px 14px;border-radius:8px;font-size:12px;color:#3fb950;font-weight:600;margin-bottom:20px">
+          ✅ Sale Completed
+        </div>
+        <div class="fjord-stats" style="max-width:320px;margin:0 auto 20px">
+          <div class="fjord-stat"><div class="fs-label">Your Allocation</div><div class="fs-value green">142,857.14 LAMB</div></div>
+          <div class="fjord-stat"><div class="fs-label">Invested</div><div class="fs-value">500.00 USDC</div></div>
+        </div>
+        <div class="fjord-progress" style="max-width:320px;margin:0 auto 20px">
+          <div class="fp-label"><span>Claim Progress</span><span>100%</span></div>
+          <div class="fp-bar"><div class="fp-fill" style="width:100%;background:linear-gradient(90deg,#3fb950,#2ea043)"></div></div>
+        </div>
+        <button class="fjord-swap-btn claim" style="max-width:320px;margin:0 auto;display:block">🐑 Claim Tokens ←❶</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:12px">
+      <div class="annotation-row">
+        <div class="an-num">1</div>
+        <div class="an-text"><strong>Claim Tokens</strong> — Click this button and confirm in MetaMask. Your $LAMB will arrive in your wallet!</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-steps" style="margin-top:16px">
+    <div class="sub-step">
+      <div class="ss-icon">👀</div>
+      <div class="ss-content">
+        <div class="ss-title">Don't see $LAMB in your wallet?</div>
+        <div class="ss-text">MetaMask → <strong>"Import Tokens"</strong> → Paste the contract address:<br><code>0x019E1f53Bf2EA52558c33feD363b491362c0d533</code></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Checklist -->
+<div class="checklist reveal">
+  <h3>✅ Pre-Flight Checklist</h3>
+  <div class="cl-grid">
+    <div class="cl-item" onclick="this.classList.toggle('checked')">
+      <div class="checkbox">✓</div><div class="cl-text">MetaMask installed</div>
+    </div>
+    <div class="cl-item" onclick="this.classList.toggle('checked')">
+      <div class="checkbox">✓</div><div class="cl-text">USDC available on Base network</div>
+    </div>
+    <div class="cl-item" onclick="this.classList.toggle('checked')">
+      <div class="checkbox">✓</div><div class="cl-text">Small amount of ETH (Base) for gas</div>
+    </div>
+    <div class="cl-item" onclick="this.classList.toggle('checked')">
+      <div class="checkbox">✓</div><div class="cl-text">Ready to go at Mar 25, 1:00 PM UTC</div>
+    </div>
+  </div>
+</div>
+
+<!-- Safety -->
+<div class="safety reveal">
+  <h3>🛡️ Stay Safe</h3>
+  <div class="safety-list">
+    <div class="safety-item do"><div class="si-icon">✅</div><div>Only use the official link above</div></div>
+    <div class="safety-item dont"><div class="si-icon">🚫</div><div><strong>Never click links sent via DMs</strong></div></div>
+    <div class="safety-item dont"><div class="si-icon">🚫</div><div>The LAMB276 team will <strong>never DM you first</strong></div></div>
+    <div class="safety-item dont"><div class="si-icon">🚫</div><div><strong>Never share your 12-word recovery phrase</strong> with anyone</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section reveal">
+  <a href="https://app.fjordfoundry.com/token-sales/0xCb3984a32963eA191091EaC8db4483D211b3001D" target="_blank" class="cta-btn">
+    🐑 Go to Sale Page →
+  </a>
+  <p class="cta-sub">Opens Mar 25, 1:00 PM UTC · No KYC · Just connect your wallet</p>
+</div>
+
+</div>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const fillObs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){
+  setTimeout(()=>{
+    document.getElementById('mockFill').style.width='34%';
+    document.getElementById('mockProgress').textContent='34%';
+    document.getElementById('mockParticipants').textContent='247';
+  },600);
+}})},{threshold:.3});
+const fillEl=document.getElementById('mockFill');
+if(fillEl)fillObs.observe(fillEl.closest('.fjord-mock'));
+
+let h=47,m=59,s=32;
+setInterval(()=>{
+  s--;if(s<0){s=59;m--;if(m<0){m=59;h--;if(h<0)h=0}}
+  const el=document.getElementById('mockTimer');
+  if(el)el.textContent=`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+},1000);
+</script>
+</body>
+</html>
